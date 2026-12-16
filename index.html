@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shravani Deshmukh | Aspiring Cloud Engineer</title>
+  <meta name="description" content="Portfolio of Shravani Deshmukh, BCA student and aspiring Cloud Engineer.">
+  <meta name="theme-color" content="#0a192f">
+
+  <style>
+    :root {
+      --bg: #0a192f;
+      --alt: #0d2240;
+      --card: #112240;
+      --text: #e6f1ff;
+      --muted: #a8b9d6;
+      --a: #22d3ee;
+      --blue: #3b82f6;
+      --border: rgba(148,197,255,.18);
+      --grad: linear-gradient(135deg,#3b82f6,#22d3ee);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f8ff;
+      --alt: #e8f0fc;
+      --card: #fff;
+      --text: #0f1f3a;
+      --muted: #44597a;
+      --a: #0e7490;
+      --blue: #1d4ed8;
+      --border: rgba(29,78,216,.16);
+      --grad: linear-gradient(135deg,#1d4ed8,#0e7490);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px,92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .logo, .gradient {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+    }
+
+    .links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .links a {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .links a:hover {
+      color: var(--a);
+    }
+
+    button, .btn {
+      border: 1px solid var(--a);
+      border-radius: 30px;
+      padding: 9px 17px;
+      background: transparent;
+      color: var(--a);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    section:nth-child(even) {
+      background: var(--alt);
+    }
+
+    h1 {
+      font-size: clamp(2.3rem,6vw,4rem);
+      line-height: 1.15;
+      margin: 12px 0;
+    }
+
+    h2 {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--muted);
+      margin: 9px 0;
+    }
+
+    .hero {
+      min-height: 76vh;
+      display: grid;
+      align-items: center;
+      grid-template-columns: 1.4fr .6fr;
+      gap: 35px;
+    }
+
+    .tag {
+      color: var(--a);
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 650px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    /* Empty circular photo frame - photo removed */
+    .profile-photo {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 28%;
+      border: 4px solid var(--a);
+      justify-self: center;
+      box-shadow: 0 0 35px #22d3ee44;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 23px;
+    }
+
+    .card p {
+      font-size: .96rem;
+    }
+
+    .pill {
+      display: inline-block;
+      background: #22d3ee1c;
+      color: var(--a);
+      border: 1px solid #22d3ee55;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: .82rem;
+      margin: 4px 3px 0 0;
+    }
+
+    .contact a {
+      color: var(--a);
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media(max-width:700px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 45px;
+      }
+
+      .profile-photo {
+        grid-row: 1;
+        width: 170px;
+        height: 170px;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+
+      .links {
+        gap: 11px;
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        padding: 12px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="#home">Shravani Deshmukh</a>
+
+    <div class="links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <button id="themeBtn" type="button" aria-label="Toggle theme">
+      ☀ / ☾
+    </button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Home Section -->
+  <section id="home">
+    <div class="container hero">
+
+      <div>
+        <div class="tag">👋 Hello, I'm</div>
+
+        <h1 class="gradient">Shravani Deshmukh</h1>
+
+        <h3>BCA Student | Aspiring Cloud Engineer</h3>
+
+        <p>
+          I am interested in Cloud Computing, DevOps and Web Development.
+          I am currently learning cloud technologies and improving my
+          programming and technical skills through practice and projects.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href="#projects">View My Projects</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+      </div>
+
+      <!-- Empty circle retained; no photo -->
+      <div class="profile-photo" aria-hidden="true"></div>
+
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2>About Me</h2>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Who I Am</h3>
+
+          <p>
+            I am pursuing a Bachelor of Computer Applications (BCA).
+            I enjoy learning about technology and creating useful
+            web-based projects.
+          </p>
+
+          <p>
+            I am building my foundation in Cloud Computing, AWS, Linux,
+            Networking and DevOps tools. My goal is to grow into a skilled
+            cloud professional through continuous learning and hands-on practice.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Profile Details</h3>
+
+          <p><strong>Name:</strong> Shravani Shahuraj Deshmukh</p>
+          <p><strong>Qualification:</strong> Bachelor of Computer Applications (BCA)</p>
+          <p><strong>College:</strong> C. T. Bora College, Shirur</p>
+          <p><strong>Career Interest:</strong> Cloud Computing and DevOps</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <h2>Technical Skills</h2>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Web Technologies</h3>
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+        </div>
+
+        <div class="card">
+          <h3>Programming</h3>
+          <span class="pill">Java (Learning)</span>
+          <span class="pill">Python (Learning)</span>
+        </div>
+
+        <div class="card">
+          <h3>Cloud & Networking</h3>
+          <span class="pill">AWS (Learning)</span>
+          <span class="pill">EC2 (Learning)</span>
+          <span class="pill">S3 (Learning)</span>
+          <span class="pill">IAM (Learning)</span>
+          <span class="pill">Networking</span>
+        </div>
+
+        <div class="card">
+          <h3>Tools & Systems</h3>
+          <span class="pill">Linux (Learning)</span>
+          <span class="pill">Git & GitHub (Learning)</span>
+          <span class="pill">Docker (Learning)</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education">
+    <div class="container">
+      <h2>Education</h2>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p>C. T. Bora College, Shirur</p>
+          <p>Currently pursuing</p>
+        </div>
+
+        <div class="card">
+          <h3>Higher Secondary Education (12th)</h3>
+          <p>S.M.V. Nhavare</p>
+          <p>Science</p>
+        </div>
+
+        <div class="card">
+          <h3>Secondary Education (10th)</h3>
+          <p>M.S. Highschool, Ambale</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <h2>My Projects</h2>
+
+      <div class="grid">
+
+        <article class="card">
+          <h3></h3>
+          <p></p>
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+        </article>
+
+        <article class="card">
+          <h3></h3>
+          <span class="pill">Academic Project</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Section -->
+  <section id="learning">
+    <div class="container">
+      <h2>Learning & Development</h2>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Cloud Computing</h3>
+          <p>
+            Learning cloud fundamentals and AWS services such as EC2,
+            S3 and IAM.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Linux & Networking</h3>
+          <p>
+            Developing knowledge of Linux commands, networking basics
+            and cloud infrastructure.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>DevOps Tools</h3>
+          <p>
+            Exploring Git, GitHub, Docker and CI/CD concepts as part
+            of my learning journey.
+          </p>
+        </div>
+
+      </div>
+
+      <p style="text-align:center;margin-top:18px">
+        Certifications and achievements will be added here when completed.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact Me</h2>
+
+      <div class="card contact">
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:shravanideshmukh50@gmail.com">
+            shravanideshmukh50@gmail.com
+          </a>
+        </p>
+
+        <p><strong>LinkedIn:</strong> Add your LinkedIn profile link here</p>
+        <p><strong>GitHub:</strong> Add your GitHub profile link here</p>
+        <p><strong>Location:</strong> Shirur, Maharashtra (edit if needed)</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Shravani Deshmukh. All Rights Reserved.
+</footer>
+
+<script>
+  document.getElementById('themeBtn').addEventListener('click', function() {
+    const root = document.documentElement;
+
+    root.setAttribute(
+      'data-theme',
+      root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
+    );
+  });
+</script>
+
+</body>
+</html>
